@@ -1,5 +1,7 @@
 ﻿using System;
 
+using static LevelCompletionResultsBase;
+
 namespace OBSControl.Models;
 
 internal class ExtendedCompletionResults
@@ -34,8 +36,8 @@ internal class ExtendedCompletionResults
     public int RawScore { get; }
     public RankModel.Rank Rank { get; }
     public bool FullCombo { get; }
-    public LevelCompletionResults.LevelEndStateType LevelEndStateType { get; }
-    public LevelCompletionResults.LevelEndAction LevelEndAction { get; }
+    public LevelEndStateType LevelEndStateType { get; }
+    public LevelEndAction LevelEndAction { get; }
     public float Energy { get; }
     public int AverageCutScore { get; }
     public int GoodCutsCount { get; }

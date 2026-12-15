@@ -8,6 +8,8 @@ using OBSWebsocketDotNet;
 using OBSWebsocketDotNet.Types;
 using Zenject;
 
+using static LevelCompletionResultsBase;
+
 namespace OBSControl.Managers;
 
 internal class RecordingManager : IInitializable, IDisposable
@@ -119,7 +121,7 @@ internal class RecordingManager : IInitializable, IDisposable
 
             var restartAction = pluginConfig.RestartAction;
 
-            if (levelCompletionResults.LevelEndAction is LevelCompletionResults.LevelEndAction.Restart
+            if (levelCompletionResults.LevelEndAction is LevelEndAction.Restart
                 && restartAction is RestartAction.ContinueRecording)
             {
                 // Keep recording and do nothing
