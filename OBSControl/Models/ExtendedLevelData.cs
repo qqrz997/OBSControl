@@ -18,7 +18,7 @@ internal class ExtendedLevelData
         SongDuration = beatmapLevel.songDuration;
         Difficulty = beatmapKey.difficulty;
         DifficultyRank = (int)beatmapKey.difficulty;
-        var beatmapBasicData = beatmapLevel.GetDifficultyBeatmapData(beatmapKey.characteristic, beatmapKey.difficulty);
+        var beatmapBasicData = beatmapLevel.GetDifficultyBeatmapData(in beatmapKey);
         if (beatmapBasicData != null)
         {
             NoteJumpMovementSpeed = beatmapBasicData.noteJumpMovementSpeed;

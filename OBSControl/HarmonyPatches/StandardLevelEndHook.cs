@@ -41,19 +41,12 @@ internal class StandardLevelEndHook : IAffinity
             standardLevelScenesTransitionSetupData.beatmapLevel.levelID,
             standardLevelScenesTransitionSetupData.beatmapKey.difficulty,
             standardLevelScenesTransitionSetupData.beatmapKey.characteristic).playCount;
-        
-        var transformedBeatmapData = standardLevelScenesTransitionSetupData.transformedBeatmapData;
-        var gameplayModifiers =  standardLevelScenesTransitionSetupData.gameplayModifiers;
-        
-        var maxMultipliedScore = ScoreModel.ComputeMaxMultipliedScoreForBeatmap(transformedBeatmapData);
-        var modifierParams = gameplayModifiersModel.CreateModifierParamsList(gameplayModifiers);
-        var maxModifiedScore = gameplayModifiersModel.GetModifiedScoreForGameplayModifiers(maxMultipliedScore, modifierParams, 1f);
             
         var levelWrapper = new ExtendedLevelData(
             standardLevelScenesTransitionSetupData.beatmapLevel,
             standardLevelScenesTransitionSetupData.beatmapKey);
         
-        var resultsWrapper = new ExtendedCompletionResults(levelCompletionResults, playCount, maxModifiedScore);
+        var resultsWrapper = new ExtendedCompletionResults(levelCompletionResults, playCount);
         
         recordingManager.OnStandardLevelFinished(levelWrapper, resultsWrapper);
     }

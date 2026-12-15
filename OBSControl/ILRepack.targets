@@ -3,13 +3,18 @@
   <UsingTask TaskName="ILRepack" AssemblyFile="ILRepack.MSBuild.Task.dll"/>
   <Target Name="ILRepack" AfterTargets="Build" Condition="'$(NCrunch)' != '1'" >
     <Message Text="Starting ILRepack..." Importance="high" />
+    
     <PropertyGroup>
       <RepackPDB>false</RepackPDB>
       <WorkingDirectory>$(ProjectDir)$(OutputPath)</WorkingDirectory>
+      <ILRepackOutputFile>$(OutputPath)\$(TargetFileName)</ILRepackOutputFile>
+      <ILRepackLibraryPath>$(OutputPath);$(BeatSaberDir)\Libs;$(BeatSaberDir)\Plugins;$(BeatSaberDir)\Beat Saber_Data\Managed</ILRepackLibraryPath>
     </PropertyGroup>
+    
     <PropertyGroup Condition="'$(OS)'=='Windows_NT'">
       <RepackPDB>true</RepackPDB>
     </PropertyGroup>
+    
     <ItemGroup>
       <InputAssemblies Include="obs-websocket-dotnet.dll" />
       <InputAssemblies Include="Websocket.Client.dll" />

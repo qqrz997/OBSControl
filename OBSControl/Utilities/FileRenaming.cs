@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using OBSControl.Models;
-using static LevelCompletionResults;
+using static LevelCompletionResultsBase;
 
 namespace OBSControl.Utilities;
 
