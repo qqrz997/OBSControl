@@ -12,7 +12,7 @@ internal static class TextureExtensions
     {
         if (tex == null || (data != null && !tex.LoadImage(data))) return null;
         var sprite = Sprite.Create(tex, new(0, 0, tex.width, tex.height), new(0.5f, 0.5f), pixelsPerUnit);
-        if (!string.IsNullOrWhiteSpace(rename)) sprite.name = rename;
+        if (!string.IsNullOrWhiteSpace(rename)) sprite.name = rename ?? "NULL";
         return sprite;
     }
 }

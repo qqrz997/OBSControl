@@ -37,19 +37,16 @@ internal class ControlScreenManager : IInitializable, IDisposable
     public void Dispose()
     {
         controlScreen.WindowLockClicked -= UpdateMovable;
-        if (floatingScreen == null) return;
         floatingScreen.HandleReleased -= ControlScreenHandleReleased;
     }
 
     public void UpdateVisibility()
     {
-        if (floatingScreen == null) return;
         floatingScreen.gameObject.SetActive(pluginConfig.ShowControlScreen);
     }
 
     private void UpdateMovable()
     {
-        if (floatingScreen == null) return;
         floatingScreen.ShowHandle = !pluginConfig.ControlScreenLocked;
     }
 
