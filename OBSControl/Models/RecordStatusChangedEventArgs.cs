@@ -1,6 +1,5 @@
 ﻿using System;
 using OBSWebsocketDotNet.Types;
-using OBSWebsocketDotNet.Types.Events;
 
 namespace OBSControl.Models;
 
